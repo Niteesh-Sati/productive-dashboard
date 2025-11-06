@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Productivity Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- 🌙 Sidebar -->
+        <aside class="sidebar">
+            <h2>📘 Dashboard</h2>
+            <nav>
+                <ul>
+                    <li class="nav-item active" data-section="todo">📝 To-Do List</li>
+                    <li class="nav-item" data-section="schedule">📅 Schedule</li>
+                    <li class="nav-item" data-section="goals">🎯 Goals</li>
+                    <li class="nav-item" data-section="timer">⏰ Pomodoro</li>
+                    <li class="nav-item" data-section="notes">🧠 Notes</li>
+                    <li class="nav-item" data-section="habits">💪 Habits</li>
+                    <li class="nav-item" data-section="gpa">📊 GPA</li>
+                    <li class="nav-item" data-section="analytics">📈 Analytics</li>
+
+                </ul>
+            </nav>
+            <button id="themeToggle">🌙 Dark Mode</button>
+        </aside>
+
+        <!-- 🌟 Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>🎓 Student Productivity Dashboard</h1>
+                <p id="date"></p>
+            </header>
+
+            <main id="content-area">
+                <!-- All your sections go here (same as before) -->
+                <section id="todo" class="active-section">
+                    <h2>📝 To-Do List</h2>
+                    <div class="todo-input">
+                        <input type="text" id="taskInput" placeholder="Add new task..." />
+                        <button id="addTaskBtn">Add</button>
+                    </div>
+                    <ul id="taskList"></ul>
+                </section>
+
+                <section id="schedule">
+                    <h2>📅 Schedule</h2>
+                    <table>
+                        <tr>
+                            <th>Course</th>
+                            <th>Time</th>
+                            <th>Day</th>
+                        </tr>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>9:00 AM</td>
+                            <td>Mon, Wed</td>
+                        </tr>
+                        <tr>
+                            <td>Physics</td>
+                            <td>11:00 AM</td>
+                            <td>Tue, Thu</td>
+                        </tr>
+                        <tr>
+                            <td>History</td>
+                            <td>2:00 PM</td>
+                            <td>Fri</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <section id="goals">
+                    <h2>🎯 Goals Tracker</h2>
+                    <input type="text" id="goalInput" placeholder="Add new goal..." />
+                    <button id="addGoalBtn">Add</button>
+                    <ul id="goalList"></ul>
+                </section>
+
+                <section id="timer">
+                    <h2>⏰ Pomodoro Timer</h2>
+                    <div id="timerDisplay">25:00</div>
+                    <button id="startTimer">Start</button>
+                    <button id="resetTimer">Reset</button>
+                </section>
+
+                <section id="notes">
+                    <h2>🧠 Notes</h2>
+                    <textarea id="notesArea" placeholder="Write your study notes here..."></textarea>
+                </section>
+
+                <section id="habits">
+                    <h2>💪 Habit Tracker</h2>
+                    <div class="habit">
+                        <label><input type="checkbox" class="habit-check" data-habit="study" /> Study 2
+                            hours</label><br>
+                        <label><input type="checkbox" class="habit-check" data-habit="exercise" /> Exercise</label><br>
+                        <label><input type="checkbox" class="habit-check" data-habit="sleep" /> Sleep 8 hours</label>
+                    </div>
+                </section>
+
+                <section id="gpa">
+                    <h2>📊 GPA Calculator</h2>
+                    <div id="grades">
+                        <input type="text" placeholder="Course" class="courseName" />
+                        <input type="number" placeholder="Grade (0-100)" class="gradeInput" />
+                        <button id="addGradeBtn">Add</button>
+                    </div>
+                    <ul id="gradeList"></ul>
+                    <p><strong>Your GPA:</strong> <span id="gpaResult">0.00</span></p>
+                </section>
+
+                <section id="analytics">
+                    <h2>📈 Analytics Dashboard</h2>
+                    <div class="chart-container">
+                        <h3>Weekly Study Hours</h3>
+                        <canvas id="studyChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>GPA Trend</h3>
+                        <canvas id="gpaChart"></canvas>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer>
+                <p>Made with ❤️ for Students | Auto-Save + Dark Mode + Animations</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
